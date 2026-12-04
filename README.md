@@ -195,7 +195,7 @@ Every push runs formatting, lint and tests in CI. Pushing a `v*` tag publishes a
 
 ## Release history
 
-- **3.3** — everything in one exe: the SSH client and the C runtime are built in, so a new PC needs nothing else installed. Setup spots a Public network and makes it Private in one click.
+- **3.3** — everything in one exe: the SSH client and the C runtime are built in, so a new PC needs nothing else installed. Setup spots a Public network and makes it Private in one click. 3.3.1 brings back the tray icon, which was missing after a restart.
 - **3.2** — guided setup: run the exe and the settings install the service, find your TV on the network, pair it and install the TV app in three steps, and offer updates; one click is enough everywhere in the settings window.
 - **3.1** — a native settings window; the TV app installed without Node.js, with pairing in the settings and the installer; cursor speed, scroll speed and long press applied live; per-app profiles; per-TV diagnostics; a heartbeat so the TV notices a PC that went quiet; the device token kept inside the service.
 - **3.0** — the PC side rebuilt in Rust: one exe with no .NET, a supervisor that restarts its worker, and settings that apply without a restart.

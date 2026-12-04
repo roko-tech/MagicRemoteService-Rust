@@ -131,7 +131,8 @@ unsafe extern "system" fn wndproc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) 
             return 0;
         }
         m if m != 0 && m == TASKBAR_CREATED.load(Ordering::Relaxed) => {
-            // Explorer restarted (or the user just signed in): show the icon again
+            // Explorer restarted (or the user just signed in): show the icon again. Explorer runs
+            // as the user, so this only arrives because `run` lets it through.
             add_icon(hwnd);
         }
         _ => {}
@@ -168,6 +169,10 @@ pub fn run(cfg: Config) {
             return;
         }
         HWND_MAIN.store(hwnd, Ordering::Release);
+        // The service's worker runs as SYSTEM, and Windows drops messages to it from Explorer,
+        // which runs as the user. Let TaskbarCreated through: a worker that starts before the user
+        // signs in (or before Explorer restarts) can only show its icon once the taskbar exists.
+        ChangeWindowMessageFilterEx(hwnd, TASKBAR_CREATED.load(Ordering::Relaxed), MSGFLT_ALLOW, std::ptr::null_mut());
         RegisterPowerSettingNotification(hwnd, &GUID_MONITOR_POWER_ON, 0 /* DEVICE_NOTIFY_WINDOW_HANDLE */);
         add_icon(hwnd);
         if QUIT_REQUESTED.load(Ordering::Acquire) {
